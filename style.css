@@ -287,31 +287,82 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-.quran-info {
-  flex: 1;
+.quran-progress {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
 }
 
 .quran-count {
-  font-size: 1.35rem;
+  font-size: 1.55rem;
   font-weight: 700;
-  margin-bottom: 8px;
   display: flex;
-  align-items: baseline;
-  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
 }
 
-.quran-count .muted {
-  font-size: 0.9rem;
-  font-weight: 400;
+.quran-ring {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quran-ring__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.quran-ring__bg,
+.quran-ring__fill {
+  fill: none;
+  stroke-width: 7;
+}
+
+.quran-ring__bg {
+  stroke: var(--border-color);
+}
+
+.quran-ring__fill {
+  stroke: var(--accent-sage);
+  stroke-linecap: round;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 326.73;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.quran-ring__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.quran-ring__label,
+.quran-ring-total {
   color: var(--text-secondary);
+  font-size: 0.68rem;
+}
+
+.quran-ring-total {
+  font-size: 0.74rem;
 }
 
 .editable-pages {
   cursor: pointer;
-  border-bottom: 1px dashed var(--text-secondary);
   padding-bottom: 1px;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -339,46 +390,41 @@ body {
   display: none;
 }
 
-.progress-bar-bg {
-  width: 100%;
-  height: 6px;
-  background: var(--border-color);
-  border-radius: 4px;
-  overflow: hidden;
-  margin-bottom: 6px;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  background: var(--accent-sage);
-  width: 0%;
-  transition: width 0.3s ease;
-}
-
 .quran-sub {
   font-size: 0.76rem;
   color: var(--text-secondary);
+  margin-top: 12px;
 }
 
 .counter-buttons {
-  display: flex;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, 56px);
+  gap: 8px;
 }
 
 .circle-btn {
-  width: 36px;
-  height: 36px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: transparent;
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  font-size: 0.92rem;
+  font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background 0.2s, border-color 0.2s;
+}
+
+.reset-btn {
+  color: var(--text-secondary);
+}
+
+.reset-btn svg {
+  width: 21px;
+  height: 21px;
 }
 
 .circle-btn.btn-accent {

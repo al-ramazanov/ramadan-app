@@ -70,23 +70,35 @@
 			</div>
 
 			<div class="quran-controls">
-				<div class="quran-info">
-					<div class="quran-count">
-						<span id="quran-pages" class="editable-pages" title="Нажмите, чтобы ввести число">0</span>
-						<input type="number" id="quran-pages-input" class="pages-inline-input hidden" min="0" max="604">
-						<span class="muted" id="quran-count-sub">стр. сегодня</span>
+				<div class="quran-progress">
+					<div class="quran-ring" role="img" aria-label="Прогресс чтения Корана за день">
+						<svg class="quran-ring__svg" viewBox="0 0 120 120" aria-hidden="true">
+							<circle class="quran-ring__bg" cx="60" cy="60" r="52" />
+							<circle class="quran-ring__fill" id="quran-ring-fill" cx="60" cy="60" r="52" />
+						</svg>
+						<div class="quran-ring__text">
+							<div class="quran-count">
+								<span id="quran-pages" class="editable-pages" title="Нажмите, чтобы ввести число">0</span>
+								<input type="number" id="quran-pages-input" class="pages-inline-input hidden" min="0" max="604">
+							</div>
+							<span class="quran-ring__label">стр. сегодня</span>
+						</div>
 					</div>
-					<div class="progress-bar-bg">
-						<div class="progress-bar-fill" id="quran-bar"></div>
-					</div>
-					<div class="quran-sub" id="quran-remaining">осталось 604 из 604 стр.</div>
+					<div class="quran-ring-total">из 604 стр.</div>
 				</div>
 				<div class="counter-buttons">
 					<button class="circle-btn" id="quran-minus" aria-label="Уменьшить">−</button>
 					<button class="circle-btn" id="quran-plus" aria-label="Увеличить на 1">+1</button>
 					<button class="circle-btn btn-accent" id="quran-plus-five" aria-label="Увеличить на 5">+5</button>
+					<button class="circle-btn reset-btn" id="quran-reset" aria-label="Сбросить страницы за сегодня" title="Сбросить страницы за сегодня">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+							<path d="M3 3v5h5" />
+						</svg>
+					</button>
 				</div>
 			</div>
+			<div class="quran-sub" id="quran-remaining">Осталось 604 стр.</div>
 		</section>
 
 		<!-- Блок: Намазы -->
