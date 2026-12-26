@@ -391,6 +391,10 @@ authForm.onsubmit = (e) => {
 
 // Регистрация Service Worker для PWA
 if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    window.location.reload();
+  }, { once: true });
+
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });
