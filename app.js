@@ -121,19 +121,19 @@ function renderCurrentDay() {
   const totalRemaining = Math.max(TOTAL_QURAN_PAGES - totalRead, 0);
 
   const goalBtn = document.getElementById('goal-toggle-btn');
-  const countSub = document.getElementById('quran-count-sub');
-  const barFill = document.getElementById('quran-bar');
+  const ringFill = document.getElementById('quran-ring-fill');
   const subText = document.getElementById('quran-remaining');
 
   document.getElementById('quran-pages').textContent = todayPages;
+  document.querySelector('.quran-ring').setAttribute('aria-label', `${todayPages} из ${TOTAL_QURAN_PAGES} страниц прочитано сегодня`);
+  const ringCircumference = 2 * Math.PI * 52;
+  const ringProgress = Math.min(todayPages / TOTAL_QURAN_PAGES, 1);
+  ringFill.style.strokeDasharray = `${ringCircumference}`;
+  ringFill.style.strokeDashoffset = `${ringCircumference * (1 - ringProgress)}`;
 
   if (state.dailyGoal && state.dailyGoal > 0) {
     goalBtn.textContent = `Цель: ${state.dailyGoal} стр.`;
     goalBtn.classList.add('has-goal');
-    countSub.textContent = `/ ${state.dailyGoal} стр. сегодня`;
-
-    const dailyPercent = Math.min((todayPages / state.dailyGoal) * 100, 100);
-    barFill.style.width = `${dailyPercent}%`;
 
     const dailyRem = Math.max(state.dailyGoal - todayPages, 0);
     const dailyStatus = dailyRem > 0 ? `на сегодня осталось ${dailyRem} стр.` : 'цель дня выполнена';
@@ -141,13 +141,9 @@ function renderCurrentDay() {
   } else {
     goalBtn.textContent = '+ Цель';
     goalBtn.classList.remove('has-goal');
-    countSub.textContent = 'стр. сегодня';
-
-    const overallQuranPercent = Math.min((totalRead / TOTAL_QURAN_PAGES) * 100, 100);
-    barFill.style.width = `${overallQuranPercent}%`;
 
     subText.textContent = totalRemaining > 0
-      ? `осталось ${totalRemaining} из ${TOTAL_QURAN_PAGES} стр.`
+      ? `Всего осталось ${totalRemaining} стр.`
       : `Весь Коран прочитан (${totalRead} стр.)`;
   }
 
@@ -272,6 +268,14 @@ document.getElementById('quran-plus-five').onclick = () => {
 document.getElementById('quran-minus').onclick = () => {
   if (state.days[currentDay].quranPages > 0) {
     state.days[currentDay].quranPages -= 1;
+    saveState();
+    renderAll();
+  }
+};
+
+document.getElementById('quran-reset').onclick = () => {
+  if (state.days[currentDay].quranPages > 0) {
+    state.days[currentDay].quranPages = 0;
     saveState();
     renderAll();
   }
